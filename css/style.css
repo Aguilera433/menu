@@ -1,0 +1,348 @@
+@import "https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2d1b3d 0%, #3d2b5c 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.navigation {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    bottom: 20px;
+    width: 75px;
+    background: linear-gradient(to bottom, #fce4ec, #f3e5f5);
+    transition: 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(156, 39, 176, 0.3);
+    z-index: 1000;
+}
+
+.navigation .menuToggle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    border-bottom: 1px solid rgba(156, 39, 176, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 23px;
+    z-index: 1001;
+}
+
+.navigation .menuToggle::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background: #9c27b0;
+    transform: translateY(-8px);
+    transition: 0.5s;
+}
+
+.navigation .menuToggle::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background: #9c27b0;
+    transform: translateY(8px);
+    transition: 0.5s;
+    box-shadow: 0 -8px 0 #9c27b0;
+}
+
+.navigation ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 60px 0 20px 0;
+    overflow-y: auto;
+    max-height: calc(100% - 80px);
+}
+
+.navigation ul li {
+    list-style: none;
+    position: relative;
+    width: 100%;
+    height: 60px;
+    padding: 0 10px;
+    transition: 0.5s;
+}
+
+.navigation ul li.active {
+    transform: translateX(30px);
+}
+
+.navigation ul li.active a .icon {
+    color: #fff;
+    background: var(--clr);
+    box-shadow: 0 5px 15px rgba(156, 39, 176, 0.4);
+    transform: scale(1.05);
+}
+
+.navigation ul li.active a .icon::before {
+    opacity: 0.3;
+}
+
+.navigation ul li.active a .text {
+    color: var(--clr);
+    font-weight: 600;
+}
+
+.navigation ul li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+}
+
+.navigation ul li a .icon {
+    position: relative;
+    display: block;
+    min-width: 55px;
+    height: 55px;
+    line-height: 60px;
+    transition: 0.5s;
+    border-radius: 15px;
+    font-size: 1.75em;
+    color: #7b1fa2;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 3px 10px rgba(156, 39, 176, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navigation ul li a .icon::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--clr);
+    filter: blur(8px);
+    opacity: 0;
+    transition: 0.5s;
+    border-radius: 15px;
+}
+
+.navigation ul li a .text {
+    position: relative;
+    padding: 0 15px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    color: #7b1fa2;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+    white-space: nowrap;
+}
+
+.navigation.open .menuToggle::before {
+    transform: translateY(0px) rotate(45deg);
+    background: #ec407a;
+}
+
+.navigation.open {
+    width: 280px;
+    box-shadow: 0 15px 40px rgba(156, 39, 176, 0.4);
+}
+
+.navigation.open .menuToggle::after {
+    transform: translateY(0px) rotate(-45deg);
+    box-shadow: 0 0 0 #ec407a;
+    background: #ec407a;
+}
+
+.navigation.open ul li.active {
+    transform: translateX(15px);
+}
+
+.navigation.open ul li a .text {
+    opacity: 1;
+    visibility: visible;
+}
+
+.navigation.open .menuToggle {
+    border-bottom: 1px solid rgba(236, 64, 122, 0.2);
+}
+
+/* Colores personalizados para cada ítem */
+.navigation ul li:nth-child(1) {
+    --clr: #ec407a; /* Rosa fuerte */
+}
+
+.navigation ul li:nth-child(2) {
+    --clr: #ab47bc; /* Morado medio */
+}
+
+.navigation ul li:nth-child(3) {
+    --clr: #ce93d8; /* Lila */
+}
+
+.navigation ul li:nth-child(4) {
+    --clr: #f48fb1; /* Rosa claro */
+}
+
+.navigation ul li:nth-child(5) {
+    --clr: #ba68c8; /* Morado claro */
+}
+
+.navigation ul li:nth-child(6) {
+    --clr: #f06292; /* Rosa intenso */
+}
+
+.navigation ul li:nth-child(7) {
+    --clr: #9575cd; /* Morado lavanda */
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    margin-left: 100px;
+    transition: margin-left 0.5s;
+}
+
+.navigation.open ~ .container {
+    margin-left: 320px;
+}
+
+h1 {
+    color: #f3e5f5;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+p {
+    color: #e1bee7;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
+
+.instructions {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+}
+
+h2, h3 {
+    color: #f3e5f5;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(236, 64, 122, 0.3);
+    padding-bottom: 5px;
+}
+
+/* Scrollbar personalizada */
+.navigation ul::-webkit-scrollbar {
+    width: 5px;
+}
+
+.navigation ul::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.navigation ul::-webkit-scrollbar-thumb {
+    background: rgba(156, 39, 176, 0.5);
+    border-radius: 10px;
+}
+
+.navigation ul::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 39, 176, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navigation {
+        width: 60px;
+        left: 10px;
+        top: 10px;
+        bottom: 10px;
+    }
+    
+    .navigation.open {
+        width: 250px;
+    }
+    
+    .container {
+        margin-left: 80px;
+        padding: 15px;
+    }
+    
+    .navigation.open ~ .container {
+        margin-left: 270px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    .content, .instructions {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        width: 50px;
+    }
+    
+    .navigation ul li a .icon {
+        min-width: 45px;
+        height: 45px;
+        font-size: 1.5em;
+    }
+    
+    .navigation.open {
+        width: 220px;
+    }
+    
+    .container {
+        margin-left: 70px;
+        padding: 10px;
+    }
+    
+    .navigation.open ~ .container {
+        margin-left: 240px;
+    }
+}
